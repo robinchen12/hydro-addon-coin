@@ -1,0 +1,51 @@
+{% extends "domain_base.html" %}
+{% block domain_content %}
+<div class="section">
+  <div class="section__header">
+    <h1 class="section__title">{{ _('domain_coin_setting') }}</h1>
+  </div>
+  <div class="section__body">
+    <form method="POST">
+      {{ form.form_checkbox({
+        label: '自动发放硬币',
+        name: 'coin_enabled',
+        placeholder: _('为该域启用首次AC硬币发放功能'),
+        value: coin_enabled
+      }) }}
+      {{ form.form_checkbox({
+        label: '比赛/作业发放硬币',
+        name: 'coin_contest_enabled',
+        placeholder: _('比赛和作业中首次AC也会发放硬币'),
+        value: coin_contest_enabled
+      }) }}
+      {{ form.form_text({
+        label: '普通题目硬币数量',
+        name: 'coin_amount',
+        help_text: '普通题目首次AC获得的硬币数量',
+        value: coin_amount,
+        type: 'number'
+      }) }}
+      {{ form.form_text({
+        label: '比赛/作业硬币数量',
+        name: 'coin_contest_amount',
+        help_text: '比赛/作业题目首次AC获得的硬币数量',
+        value: coin_contest_amount,
+        type: 'number'
+      }) }}
+      {{ form.form_text({
+        columns: 12,
+        label: '限定发放对象（留空则对所有用户生效）',
+        name: 'coin_targets',
+        help_text: '输入小组名或用户名，支持多选',
+        value: coin_targets
+      }) }}
+      <button class="rounded primary button" type="submit">
+        {{ _('Save All Changes') }}
+      </button>
+      <button type="button" class="rounded button" onclick="window.history.go(-1)">
+        {{ _('Cancel') }}
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

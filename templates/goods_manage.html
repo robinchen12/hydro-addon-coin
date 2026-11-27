@@ -1,0 +1,61 @@
+{% extends "coin_base.html" %}
+{% import "components/paginator.html" as paginator with context %}
+{% import "components/nothing.html" as nothing with context %}
+{% block coin_content %}
+<div class="section">
+    <div class="section__header">
+        <h1 class="section__title">{{ _('goods_manage')}}</h1>
+        <div class="section__tools">
+            <a class="primary rounded button" href="{{ url('goods_add') }}">{{ _('goods_add') }}</a>
+        </div>
+    </div>
+    <div class="section__body no-padding">
+        {% if not ddocs.length %}
+        {{ nothing.render('对不起，没有商品。') }}
+        {% else %}
+        <table class="data-table">
+            <colgroup>
+                <col class="col--id" style="width:5rem">
+                <col class="col--pic" style="width:5rem">
+                <col class="col--name">
+                <col class="col--price">
+                <col class="col--num">
+                <col class="col--desc">
+                <col class="col--actions">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th>{{ _('商品ID') }}</th>
+                    <th>{{ _('图片') }}</th>
+                    <th>{{ _('商品名称') }}</th>
+                    <th>{{ _('商品价格') }}</th>
+                    <th>{{ _('商品数量') }}</th>
+                    <th>{{ _('商品简介') }}</th>
+                    <th>{{ _('Action') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%- for ddoc in ddocs -%}
+                <tr>
+                    <td>{{ ddoc._id }}</td>
+                    <td>  
+                        {% if ddoc.pic %}  
+                            <img src="{{ url('goods_pic', {id: ddoc._id}) }}" alt="{{ ddoc.name }}" style="max-width: 50px; height: auto;">  
+                        {% else %}  
+                            -  
+                        {% endif %}  
+                    </td>
+                    <td>{{ ddoc.name }}</td>
+                    <td>{{ ddoc.price }}</td>
+                    <td>{{ ddoc.num }}</td>
+                    <td>{{ ddoc.desc|default('-')|truncate(10) }}</td>
+                    <td><a href="{{ url('goods_edit', id=ddoc._id) }}" class="typo-a contest-tag">{{ _('Edit') }}</a></td>
+                </tr>
+                {%- endfor -%}
+            </tbody>
+        </table>
+        {{ paginator.render(page, dpcount) }}
+    {% endif %}
+    </div>
+</div>
+{% endblock%}

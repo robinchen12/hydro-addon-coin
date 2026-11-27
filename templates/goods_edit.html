@@ -1,0 +1,87 @@
+{% extends "coin_base.html" %}  
+{% block coin_content %}  
+<div class="section">  
+    <div class="section__header">  
+        <h1 class="section__title">{{ _(page_name) }}</h1>  
+    </div>  
+    <div class="section__body">  
+        <form method="post">  
+            {% if page_name != 'goods_add' %}  
+                <input type="hidden" name="id" value="{{ goods._id }}">  
+            {% endif %}  
+            {{ form.form_text({  
+                label:'商品名称',  
+                name:'name',  
+                value: goods.name|default(''),  
+                autofocus:true,  
+                required:true  
+            }) }}  
+            {{ form.form_text({  
+                label:'商品价格',  
+                name:'price',  
+                value: goods.price|default(''),  
+                required:true,  
+                type:'number'  
+            }) }}  
+            {{ form.form_text({  
+                label:'商品数量',  
+                name:'num',  
+                value: goods.num|default(''),  
+                required:true,  
+                type:'number'  
+            }) }}  
+            {{ form.form_textarea({  
+                columns:null,
+                label:'商品简介',  
+                name:'desc',  
+                value: goods.desc|default(''),  
+                markdown:true
+            }) }}
+            {% if page_name != 'goods_add' and goods.pic %}  
+            <div class="media" style="margin-bottom: 1rem;">  
+                <div class="media__left">  
+                    <img src="{{ url('goods_pic', {id: goods._id}) }}" alt="{{ goods.name }}" style="width: 150px; height: 150px; object-fit: cover;">  
+                </div>  
+                <div class="media__body">  
+                    <label>{{ _('更换图片') }}</label>  
+                    <input type="file" name="pic" accept=".jpg,.jpeg,.png,.gif">  
+                    <p class="supplementary">{{ _('选择新图片将替换当前图片') }}</p>  
+                    <div style="margin-top: 12px;">  
+                        <button name="operation" value="deletePic" type="submit" class="rounded button">  
+                            {{ _('删除图片') }}  
+                        </button>  
+                    </div>  
+                </div>  
+            </div>  
+            {% else %}  
+            <div class="row" style="margin-bottom: 1rem;">  
+                <div class="columns">  
+                    <label>{{ _('商品图片') }}</label>  
+                    <input type="file" name="pic" accept=".jpg,.jpeg,.png,.gif">  
+                    <p class="supplementary">{{ _('支持 jpg、png、gif 格式') }}</p>  
+                </div>  
+            </div>  
+            {% endif %}  
+            <div class="row">  
+                <div class="columns">  
+                    {% if page_name == 'goods_add' %}  
+                        <button type="submit" class="rounded primary button">  
+                            {{ _('Add') }}  
+                        </button>  
+                    {% else %}  
+                        <button name="operation" value="update" type="submit" class="rounded primary button">  
+                            {{ _('Update') }}  
+                        </button>  
+                        <button name="operation" value="delete" type="submit" class="rounded button">  
+                            {{ _('Delete') }}  
+                        </button>  
+                    {% endif %}  
+                    <button type="button" class="rounded button" onclick="window.history.go(-1)">  
+                        {{ _('Cancel') }}  
+                    </button>  
+                </div>  
+            </div>  
+        </form>  
+    </div>  
+</div>  
+{% endblock %}

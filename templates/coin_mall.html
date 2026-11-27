@@ -1,0 +1,53 @@
+{% extends "coin_base.html" %}
+{% import "components/paginator.html" as paginator with context %}
+{% import "components/nothing.html" as nothing with context %}
+{% block coin_content %}
+<div class="section">
+  <div class="section__header">
+    <h1 class="section__title">{{ _('coin_mall')}}</h1>
+  </div>
+  <div class="section__body">
+    {% if not ddocs.length %}
+      {{ nothing.render('对不起，没有商品。') }}
+    {% else %}
+      <div class="section__table-container">
+        <div class="section__body">
+          <div class="row medium-up-4">
+            {%- for ddoc in ddocs -%}
+              <div class="columns">
+                <div class="section">
+                  <div class="section__body">
+                    <div class="typo">
+                      <div class="section__media" style="height: 150px;">
+                        {% if ddoc.pic %}
+                          <img src="{{ url('goods_pic', {id: ddoc._id}) }}" alt="{{ ddoc.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                        {% else %}
+                          <div class="nothing text-center" style="padding: 28px 0; background: #f5f5f5;">
+                            <span class="icon icon-file" style="font-size: 48px; color: #999;"></span>
+                            <p class="supplementary" style="margin-top: 10px;">{{ _('暂无图片') }}</p>
+                          </div>
+                        {% endif %}
+                      </div>
+                      <p class="text-primary">{{ ddoc.name }}</p>
+                      <p class="supplementary text-red">{{ _('价格：') + ddoc.price + _(' 硬币') }}</p>
+                      <p class="supplementary text-orange">{{ _('库存：') + ddoc.num }}</p>
+                    </div>
+                    <div class="row columns">
+                      {% if ddoc.num > 0 %}
+                        <a href="{{ url('coin_exchange', id=ddoc._id) }}" class="expanded primary button">{{ _('兑换') }}</a>
+                      {% else %}
+                        <span class="expanded button disabled">{{ _('暂时缺货') }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+          {{ paginator.render(page, dpcount) }}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends "layout/basic.html" %}  
+{% block content %}  
+<div class="row"> 
+    <div class="medium-12 columns">  
+        <div class="section">  
+            <div class="section__header">  
+                <h1 class="section__title">{{ _('ai_chat_buy') }}</h1>  
+                <div class="section__tools">  
+                    当前永久次数: {{ currentCount }}  
+                </div>  
+            </div>  
+            <div class="section__body typo">  
+                <blockquote class="note typo">  
+                    <p>价格按每10次 {{ pricePer10 }} 币计算，不足10次按10次计算</p>  
+                </blockquote>  
+                    
+                <form id="buy-form" data-price-per-10="{{ pricePer10 }}">  
+                    <input type="hidden" id="count-input" name="count" value="10">  
+                        
+                    <div class="form__item">  
+                        <label>选择购买次数</label>  
+                        <div class="radio-button-group">  
+                            <label class="radio-button radio-button--active">  
+                                <input type="radio" name="preset-count" value="10" checked>  
+                                <span class="radio-button__text">10次</span>  
+                            </label>  
+                            <label class="radio-button">  
+                                <input type="radio" name="preset-count" value="20">  
+                                <span class="radio-button__text">20次</span>  
+                            </label>  
+                            <label class="radio-button">  
+                                <input type="radio" name="preset-count" value="50">  
+                                <span class="radio-button__text">50次</span>  
+                            </label>  
+                            <label class="radio-button">  
+                                <input type="radio" name="preset-count" value="100">  
+                                <span class="radio-button__text">100次</span>  
+                            </label>  
+                            <label class="radio-button">  
+                                <input type="radio" name="preset-count" value="-1">  
+                                <span class="radio-button__text">自定义</span>  
+                            </label>  
+                            <div class="radio-button-group-tail">  
+                                <input type="number" id="custom-count" min="1" class="textbox" placeholder="输入次数">  
+                            </div>  
+                        </div>  
+                    </div>  
+                        
+                    <div class="form__item">  
+                        <p style="color: #666;">  
+                            价格: <span id="price-display">{{ pricePer10 }}</span> 币  
+                        </p>  
+                    </div>  
+                        
+                    <div class="form__item">  
+                        <button type="submit" class="rounded primary button">购买</button>  
+                    </div>  
+                </form>  
+            </div>  
+        </div>  
+    </div>  
+</div>  
+  
+<style>  
+.radio-button-group {  
+    display: flex;  
+    flex-wrap: wrap;  
+    gap: 8px;  
+}  
+  
+.radio-button {  
+    cursor: pointer;  
+    display: inline-block;  
+}  
+  
+.radio-button input {  
+    display: none;  
+}  
+  
+.radio-button__text {  
+    display: inline-block;  
+    padding: 8px 16px;  
+    border: 1px solid var(--border-color, #ddd);  
+    border-radius: 4px;  
+    background-color: var(--dialog-bg-color, #fff);  
+    color: var(--content-color, #555);  
+    font-size: 14px;  
+    transition: all 0.2s ease;  
+    user-select: none;  
+}  
+  
+.radio-button input:checked + .radio-button__text {  
+    background-color: var(--primary-color, #5f9fd6);  
+    border-color: var(--primary-color, #5f9fd6);  
+    color: #fff;  
+}  
+  
+.radio-button:hover .radio-button__text {  
+    border-color: var(--primary-color, #5f9fd6);  
+}  
+  
+.radio-button input:checked + .radio-button__text:hover {  
+    background-color: var(--primary-color-light, #4a8cc7);  
+    border-color: var(--primary-color-light, #4a8cc7);  
+}  
+  
+.radio-button-group-tail {  
+    display: none;  
+    align-items: center;  
+}  
+</style>  
+  
+<script>  
+const pricePer10 = {{ pricePer10 }};  
+  
+function updatePrice() {  
+    const count = parseInt(document.getElementById('count-input').value) || 0;  
+    const price = Math.ceil(count / 10) * pricePer10;  
+    document.getElementById('price-display').textContent = price;  
+}  
+  
+document.querySelectorAll('input[name="preset-count"]').forEach(radio => {  
+    radio.addEventListener('change', function() {  
+        const customInput = document.getElementById('custom-count');  
+        const tail = document.querySelector('.radio-button-group-tail');  
+        const countInput = document.getElementById('count-input');  
+            
+        document.querySelectorAll('.radio-button').forEach(btn => {  
+            btn.classList.remove('radio-button--active');  
+        });  
+        this.closest('.radio-button').classList.add('radio-button--active');  
+            
+        if (this.value === '-1') {  
+            tail.style.display = 'flex';  
+            customInput.focus();  
+            countInput.value = customInput.value || 10;  
+        } else {  
+            tail.style.display = 'none';  
+            countInput.value = this.value;  
+        }  
+        updatePrice();  
+    });  
+});  
+  
+document.getElementById('custom-count').addEventListener('input', function() {  
+    document.getElementById('count-input').value = this.value || 10;  
+    updatePrice();  
+});  
+  
+updatePrice();  
+</script>  
+{% endblock %}

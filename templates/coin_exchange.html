@@ -1,0 +1,56 @@
+{% extends "coin_base.html" %}
+{% block coin_content %}
+<div class="section">
+    <div class="section__header">
+        <h1 class="section__title">{{ _('coin_exchange') }}</h1>
+        <div class="section__tools">
+            当前硬币数量: {{ udoc['coin_now']|default('0') }}
+        </div>
+    </div>
+    <div class="section__body typo">
+        <div class="row">  
+            <div class="medium-3 columns">
+                {% if goods.pic %}  
+                <div style="margin-bottom: 16px;">  
+                    <img src="{{ url('goods_pic', {id: goods._id}) }}" alt="{{ goods.name }}" style="max-width: 300px; height: auto; border: 1px solid #ddd; border-radius: 4px;">  
+                </div>  
+                {% endif %}  
+                <p>{{ _('商品名称：') }}{{ goods.name }}</p>
+                <p>{{ _('商品价格：') }}{{ goods.price}}</p>
+                <form method="post">
+                    {{ form.form_text({
+                        columns:12,
+                        label:'商品数量',
+                        name:'num',
+                        value:1,
+                        autofocus:true,
+                        type:'number',
+                        required:true
+                        }) }}
+                    <div class="row">
+                        <div class="columns">
+                            <button type="submit" class="rounded primary button">
+                                {{ _('兑换') }}
+                            </button>
+                            <button type="button" class="rounded button" onclick="window.history.go(-1)">
+                                {{ _('Cancel') }}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="medium-9 columns">  
+                {% if goods.desc %}  
+                <div class="section side">  
+                    <div class="section__body typo richmedia" data-emoji-enabled>  
+                        {{ goods.desc|markdown|safe }}  
+                    </div>  
+                </div>  
+                {% endif %}  
+            </div>  
+
+        </div>
+    </div>
+</div>
+{% endblock %}
